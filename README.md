@@ -3,7 +3,7 @@
 Audit the **Proxmox VE firewall** of a cluster as a service map, in the spirit of Cilium's Hubble UI.
 
 - **`pve_fw_export.py`** runs on a PVE node and exports the raw firewall configuration as a JSON bundle.
-- **The web app**, a single page at **https://pve-flow-explorer.w00tw00t.me**, imports that bundle and lets you explore and filter every flow.
+- **The web app**, a single page at **https://pve-flow-explorer.martin.pm**, imports that bundle and lets you explore and filter every flow.
 
 ![PVE Flow Explorer](docs/screenshot.png)
 
@@ -21,7 +21,7 @@ python3 pve_fw_export.py
 # Bundle written: /root/pve-fw-<cluster>-<date>.json
 ```
 
-Then open https://pve-flow-explorer.w00tw00t.me and click **Import bundle…**. The import dialog repeats these steps, with copy buttons, and lets you choose the file, drop it, or paste its JSON content into a text box.
+Then open https://pve-flow-explorer.martin.pm and click **Import bundle…**. The import dialog repeats these steps, with copy buttons, and lets you choose the file, drop it, or paste its JSON content into a text box.
 
 To paste instead of copying the file around, print the bundle and copy it from your terminal:
 
@@ -197,7 +197,7 @@ The only external resource is the IBM Plex font from Google Fonts, with system f
 `.github/workflows/pages.yml` publishes `web/index.html` and `web/CNAME` on every push to `main`. One-time setup:
 
 1. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. At your DNS provider, add `pve-flow-explorer.w00tw00t.me CNAME mrwazaby.github.io.`
+2. At your DNS provider, add `pve-flow-explorer.martin.pm CNAME mrwazaby.github.io.`
 3. Once the certificate is issued, tick **Enforce HTTPS** in **Settings → Pages**.
 
 Any other static host works too: serve `web/index.html` as the index page.
