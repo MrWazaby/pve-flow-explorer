@@ -169,11 +169,10 @@ The overview lists configuration issues found while resolving the bundle:
 pve_fw_export.py            extractor (single file, stdlib only)
 web/src/app.html            web app source (HTML + CSS + JS, no build step besides injection)
 web/index.html              built page, with the sample bundle embedded
-web/CNAME                   custom domain for GitHub Pages
+web/fonts/                  IBM Plex woff2 files + fonts.css (no CDN)
 tools/build_web.py          injects examples/demo-bundle.json into the app → web/index.html
 examples/demo-etc-pve/      fictional /etc/pve tree used for the sample data
 examples/demo-bundle.json   bundle exported from that tree
-.github/workflows/pages.yml builds and deploys web/ to GitHub Pages
 ```
 
 ### Development
@@ -190,14 +189,16 @@ python3 pve_fw_export.py --pve-dir examples/demo-etc-pve -o examples/demo-bundle
 python3 tools/build_web.py
 ```
 
-The only external resource is the IBM Plex font from Google Fonts, with system fallbacks. There is no analytics and no backend. The last imported bundle and your filters are kept in `localStorage` in your own browser.
+The IBM Plex fonts are vendored in `web/fonts/`, so the page makes no external requests at all. There is no analytics and no backend. The last imported bundle and your filters are kept in `localStorage` in your own browser.
 
 ### Deployment
 
-`.github/workflows/pages.yml` publishes `web/index.html` and `web/CNAME` on every push to `main`. One-time setup:
+The app is plain static files, hosted on your own infrastructure. Build and serve the `web/` directory (it contains `index.html` and `fonts/`) at **https://pve-flow-explorer.martin.pm**:
 
-1. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. At your DNS provider, add `pve-flow-explorer.martin.pm CNAME mrwazaby.github.io.`
-3. Once the certificate is issued, tick **Enforce HTTPS** in **Settings → Pages**.
+```bash
+python3 tools/build_web.py        # rebuild web/index.html after changes
+# then serve web/ with any static server, e.g.:
+python3 -m http.server -d web 8080
+```
 
-Any other static host works too: serve `web/index.html` as the index page.
+For example with nginx, point a server block for `pve-flow-explorer.martin.pm` at the `web/` directory with `index index.html;`, and add `pve-flow-explorer.martin.pm A/AAAA <your-server-ip>` at your DNS provider.
