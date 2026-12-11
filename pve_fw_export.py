@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 pve_fw_export.py — export the raw Proxmox VE firewall configuration as a JSON
-bundle for PVE Flow Explorer (https://pve-flow-explorer.w00tw00t.me).
+bundle for PVE Flow Explorer (https://pve-flow-explorer.martin.pm).
 
 The script does not interpret anything: it only collects files as they are.
 All resolution (aliases, IPSets, security groups, macros, IP -> guest mapping)
@@ -336,7 +336,7 @@ def main():
         n_fw = sum(1 for k in files if k.endswith(".fw"))
         print("Bundle written: %s (%d firewall files, %d guests, %d nodes)" % (
             os.path.abspath(out), n_fw, len(guests), len(nodes)))
-        print("Open https://pve-flow-explorer.w00tw00t.me and import it.")
+        print("Open https://pve-flow-explorer.martin.pm and import it.")
 
 
 if __name__ == "__main__":
