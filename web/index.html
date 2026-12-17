@@ -245,6 +245,7 @@ textarea.paste.bad{border-color:var(--deny)}
       <input type="file" id="file" accept=".json,.fw,application/json" multiple hidden>
       <button class="btn" id="btnDemo" type="button">Load sample</button>
       <a class="btn" href="https://github.com/mrwazaby/pve-flow-explorer" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn" id="btnLegal" type="button">Mentions légales</button>
     </div>
   </header>
 
@@ -368,6 +369,31 @@ python3 pve_fw_export.py</pre><button type="button" class="btn small cp" data-co
   <div class="dlg-f">
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="6" width="9" height="6.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 6V4.3a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
     <span>The bundle is read in your browser and never uploaded. The last import is kept in this browser's local storage so it reloads with the page.</span>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlgLegal" aria-labelledby="dlgLegalTitle">
+  <div class="dlg-h">
+    <h2 id="dlgLegalTitle">Mentions légales</h2>
+    <button type="button" class="dlg-x" data-act="close-legal" aria-label="Fermer">×</button>
+  </div>
+  <div class="dlg-b">
+    <section>
+      <h3>Éditeur</h3>
+      <p>Cette application est éditée par un <strong>auteur anonyme</strong>, à titre personnel et sans but lucratif. Contact : via les <a href="https://github.com/mrwazaby/pve-flow-explorer/issues" target="_blank" rel="noopener">issues du dépôt GitHub</a>.</p>
+    </section>
+    <section>
+      <h3>Hébergement</h3>
+      <p>Cette application est hébergée en France par <strong>Scaleway SAS</strong>, 8 rue de la Ville l'Évêque, 75008 Paris, France (<a href="https://www.scaleway.com/" target="_blank" rel="noopener">www.scaleway.com</a>).</p>
+    </section>
+    <section>
+      <h3>Données personnelles</h3>
+      <p>L'application s'exécute entièrement dans votre navigateur : aucun compte n'est requis et aucune donnée personnelle n'est envoyée à un serveur. L'hébergeur peut consulter des journaux techniques dans les conditions prévues par la loi.</p>
+    </section>
+    <section>
+      <h3>Loi applicable</h3>
+      <p>Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, le présent site est soumis au <strong>droit français</strong>. En cas de litige, et à défaut de résolution amiable, les tribunaux français seront seuls compétents.</p>
+    </section>
   </div>
 </dialog>
 
@@ -1132,6 +1158,9 @@ const dlg = $("#dlgImport"), pasteBox = $("#pasteBox");
 function dlgError(msg, fromPaste){ const p = $("#dlgErr"); p.textContent = msg || ""; p.hidden = !msg; pasteBox.classList.toggle("bad", !!msg && !!fromPaste); }
 function openImport(){ dlgError(""); if (!dlg.open) dlg.showModal(); }
 function closeImport(){ if (dlg.open) dlg.close(); }
+const dlgLegal = $("#dlgLegal");
+$("#btnLegal").onclick = () => { if (!dlgLegal.open) dlgLegal.showModal(); };
+dlgLegal.addEventListener("click", e => { if (e.target === dlgLegal) dlgLegal.close(); });
 async function runImport(job, fromPaste){
   let err;
   try { err = await job; } catch (e) { err = "Import failed: " + e.message; }
@@ -1193,6 +1222,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("[data-act='clear']"); if (a) { setSel(null); return; }
   if (e.target.closest("[data-act='import']")) { openImport(); return; }
   if (e.target.closest("[data-act='close-import']")) { closeImport(); return; }
+  if (e.target.closest("[data-act='close-legal']")) { dlgLegal.close(); return; }
   const cp = e.target.closest("[data-copy]"); if (cp) { copyCode(cp); return; }
 });
 async function copyCode(btn){
@@ -1204,7 +1234,7 @@ async function copyCode(btn){
 $("#tbl thead").onclick = e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; S.sort = { col:k, asc:S.sort.col === k ? !S.sort.asc : true }; renderTable(); };
 const typing = t => t instanceof Element && !!t.closest("input,textarea,select,[contenteditable]");
 document.addEventListener("keydown", e => {
-  if (dlg.open) return;   // the dialog handles its own keys (Esc closes it)
+  if (dlg.open || dlgLegal.open) return;   // a dialog handles its own keys (Esc closes it)
   if (e.key === "Escape" && S.sel) setSel(null);
   if (e.key === "/" && !typing(e.target)) { e.preventDefault(); $("#q").focus(); }
 });
